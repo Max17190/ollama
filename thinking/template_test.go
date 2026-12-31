@@ -36,6 +36,13 @@ func TestInferThinkingTags(t *testing.T) {
 		wantClosingTag string
 	}{
 		{
+			desc: "template invocation without a pipeline",
+			tmplString: `{{define "header"}}Assistant{{end}}{{template "header"}}
+				{{range .Messages}}<think>{{.Thinking}}</think>{{end}}`,
+			wantOpeningTag: "<think>",
+			wantClosingTag: "</think>",
+		},
+		{
 			desc: "basic",
 			tmplString: `
 			{{ if .Thinking}}

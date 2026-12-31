@@ -53,7 +53,9 @@ func templateVisit(n parse.Node, enterFn func(parse.Node) bool, exitFn func(pars
 	case *parse.IfNode:
 		templateVisit(&x.BranchNode, enterFn, exitFn)
 	case *parse.TemplateNode:
-		templateVisit(x.Pipe, enterFn, exitFn)
+		if x.Pipe != nil {
+			templateVisit(x.Pipe, enterFn, exitFn)
+		}
 	case *parse.PipeNode:
 		for _, c := range x.Cmds {
 			templateVisit(c, enterFn, exitFn)
