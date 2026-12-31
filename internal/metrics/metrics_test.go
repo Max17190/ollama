@@ -47,6 +47,11 @@ func TestWrite(t *testing.T) {
 	}
 }
 
+func TestFinishWithoutRequest(t *testing.T) {
+	// A context that did not pass through Start has no request to record.
+	FromContext(t.Context()).Finish(200)
+}
+
 func TestTokenCountsOnFinish(t *testing.T) {
 	var m Metrics
 	check := func(step string, prompt, cached, completion uint64) {

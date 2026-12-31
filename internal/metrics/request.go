@@ -159,6 +159,9 @@ func (r *Request) ModelLoadFailed() {
 
 // Finish records how the request ended, given the status sent to the client.
 func (r *Request) Finish(status int) {
+	if r == nil {
+		return
+	}
 	var ran, discarded bool
 	r.update(func() {
 		ran, discarded = r.gauge != nil, r.discarded
