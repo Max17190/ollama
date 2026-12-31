@@ -20,6 +20,17 @@ func TestNewLoggerAllowsSourceAttr(t *testing.T) {
 	}
 }
 
+func TestNewLoggerAllowsLevelAttr(t *testing.T) {
+	var buf bytes.Buffer
+	logger := NewLogger(&buf, LevelTrace)
+
+	logger.Log(t.Context(), LevelTrace, "message", "level", "detail")
+
+	if got := buf.String(); !strings.Contains(got, "level=TRACE") || !strings.Contains(got, "level=detail") {
+		t.Fatalf("expected trace level and user level attr in log, got %q", got)
+	}
+}
+
 func TestNewLoggerShortensHome(t *testing.T) {
 	home := filepath.Join(t.TempDir(), "jo")
 	t.Setenv("HOME", home)

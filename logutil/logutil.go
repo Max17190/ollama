@@ -26,8 +26,7 @@ func NewLogger(w io.Writer, level slog.Level) *slog.Logger {
 		ReplaceAttr: func(_ []string, attr slog.Attr) slog.Attr {
 			switch attr.Key {
 			case slog.LevelKey:
-				switch attr.Value.Any().(slog.Level) {
-				case LevelTrace:
+				if level, ok := attr.Value.Any().(slog.Level); ok && level == LevelTrace {
 					attr.Value = slog.StringValue("TRACE")
 				}
 			case slog.SourceKey:
